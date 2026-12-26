@@ -13,9 +13,10 @@ AI-assistance disclosure (NOMNOM policy §1.2): the 0.35 update was produced wit
 
 ## Changes in this fork
 
-- Rebased the `WeaponManager.SalvoFire` Harmony prefix body on the Nuclear Option 0.35 implementation (cancellation check after the await, `aircraft.disabled` break, per-target delay).
-- Kept the laser guard around `LaunchMount`: laser-guided rockets are skipped unless `NetworkHQ.IsTargetLased(unit)` is true.
-- Bumped the plugin/assembly version to `0.0.2`.
+- Replaced the copied `SalvoFire` logic with the 0.35 body (cancellation check after the await, `aircraft.disabled` break, per-target delay) and re-added the laser guard around `LaunchMount`.
+- Added a prefix on `WeaponManager.Fire` for the single-target path: in 0.35 a lone unlased target is launched directly via `LaunchMount` without going through `SalvoFire`, so it bypassed the guard.
+- Added diagnostic logging of salvo/single-target decisions to the BepInEx log.
+- Bumped the plugin/assembly version to `0.0.3`.
 
 Game 0.35 renamed `NetworkHQ` to `FactionHQ`; `Unit.NetworkHQ.IsTargetLased(Unit)` still exists, so no API change was needed for that.
 
